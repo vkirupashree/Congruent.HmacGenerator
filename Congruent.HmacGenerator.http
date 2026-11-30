@@ -1,0 +1,6 @@
+@Congruent.HmacGenerator_HostAddress = http://localhost:5175
+
+GET {{Congruent.HmacGenerator_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

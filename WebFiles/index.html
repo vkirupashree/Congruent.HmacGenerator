@@ -1,0 +1,91 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBS HMAC Generator</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>HMAC Generator</h1>
+        <p>CBS API - Request Signing Utility</p>
+    </header>
+
+    <main class="container">
+
+        <!-- LEFT: REQUEST CONFIGURATION -->
+        <section class="panel request-panel">
+            <h2>Request Configuration</h2>
+
+            <label for="swaggerEnvironment">Select Swagger Environment</label>
+            <select id="swaggerEnvironment">
+                <option value="Local">Local</option>
+                <option value="Sandbox">Sandbox</option>
+            </select>
+
+            <label for="swaggerUrl">Swagger URL</label>
+            <input type="text"
+                   id="swaggerUrl"
+                   value="https://localhost:7270/integrationservice/api/swagger/index.html"
+                   placeholder="Enter Swagger URL">
+
+            <button type="button" id="openSwaggerButton">
+                Open Swagger
+            </button>
+
+            <label for="clientId">Client ID</label>
+            <input id="clientId" value="salesforce-devcbs">
+
+            <label for="endpoint">API Endpoint</label>
+            <select id="endpoint">
+                <option value="/api/v1/Company/CompanySync">
+                    Company Sync
+                </option>
+                <option value="/api/v1/Contact/SaveContact">
+                    Save Contact
+                </option>
+            </select>
+
+            <label for="bodyLineEnding">Request Body Format</label>
+            <select id="bodyLineEnding">
+                <option value="CRLF">Windows (CRLF) - Postman</option>
+                <option value="LF">Unix (LF) - Swagger</option>
+            </select>
+
+            <label for="requestBody">Request Body (JSON)</label>
+<textarea id="requestBody"
+          placeholder="Enter your JSON request body here..."></textarea>
+
+            <button id="generateButton" class="generate-button">
+                Generate Headers
+            </button>
+        </section>
+
+        <!-- MIDDLE: GENERATED HEADERS -->
+        <section class="panel headers-panel">
+            <h2>Generated Headers</h2>
+
+            <div id="generatedHeadersList">
+                <p>Generated headers will appear here...</p>
+            </div>
+        </section>
+
+        <!-- RIGHT: CANONICAL REQUEST -->
+        <section class="panel canonical-panel">
+            <h2>Canonical Request</h2>
+
+            <textarea id="canonicalRequest"
+                      readonly
+                      placeholder="Canonical request will appear here..."></textarea>
+        </section>
+
+    </main>
+
+    <script src="/js/hmac-generator.js"></script>
+
+</body>
+</html>
