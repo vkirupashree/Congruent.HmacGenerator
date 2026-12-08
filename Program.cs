@@ -18,7 +18,10 @@ builder.Services.AddCors(options =>
     options.AddPolicy("CbsSwagger", policy =>
     {
         policy
-            .WithOrigins("https://localhost:7270")
+            .WithOrigins(
+                "https://localhost:7270",
+                "https://sandbox-cbs.coreretirementsolutions.com"
+            )
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
